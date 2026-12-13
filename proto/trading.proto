@@ -1,0 +1,42 @@
+syntax = "proto3";
+
+package trading;
+
+service TradingEngine {
+  // 1. Unary RPC
+  rpc GetStockPrice (StockRequest) returns (StockQuote);
+
+  // 2. Server Streaming RPC
+  rpc WatchStock (StockRequest) returns (stream StockQuote);
+
+  // 3. Client Streaming RPC
+  rpc ExecuteBatchOrders (stream TradeOrder) returns (BatchSummary);
+
+  // 4. Bidirectional Streaming RPC
+  rpc LiveTradeChat (stream ChatMessage) returns (stream ChatMessage);
+}
+
+message StockRequest {
+  string ticker_symbol = 1;
+}
+
+message StockQuote {
+  string ticker_symbol = 1;
+  double price = 2;
+  int64 timestamp = 3;
+}
+
+message TradeOrder {
+  string ticker_symbol = 1;
+  int32 quantity = 2;
+}
+
+message BatchSummary {
+  int32 total_orders_processed = 1;
+  int32 total_shares_traded = 2;
+}
+
+message ChatMessage {
+  string sender = 1;
+  string message = 2;
+}
